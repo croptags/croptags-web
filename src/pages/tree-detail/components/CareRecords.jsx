@@ -1,13 +1,14 @@
 import { useState } from "react";
 import {
   BugOff,
-  Droplets,
-  FlaskConical,
+  ClipboardList,
+  Droplet,
+  HeartPulse,
   Leaf,
   Scissors,
-  ShieldAlert,
-  ShieldCheck,
-  Sprout,
+  ShieldPlus,
+  Shovel,
+  TriangleAlert,
   Waves,
 } from "lucide-react";
 import { EmptyState } from "@/pages/tree-detail/components/EmptyState";
@@ -53,55 +54,60 @@ function FertilizerIcon({ size = 18 }) {
 const ACTIVITY_TYPES = {
   fertilizer: {
     icon: FertilizerIcon,
-    iconClass: "bg-emerald-600 text-white",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    iconClass: "bg-[#00804D] text-white",
+    badgeClass: "border-[#00F288] bg-[#ECFFF7] text-[#00804D]",
   },
   pesticide: {
     icon: BugOff,
-    iconClass: "bg-rose-500 text-white",
-    badgeClass: "border-rose-200 bg-rose-50 text-rose-800",
+    iconClass: "bg-[#7E22CE] text-white",
+    badgeClass: "border-[#A855F7] bg-[#F3E8FF] text-[#7E22CE]",
   },
   fungicide: {
-    icon: FlaskConical,
-    iconClass: "bg-violet-500 text-white",
-    badgeClass: "border-violet-200 bg-violet-50 text-violet-800",
+    icon: ShieldPlus,
+    iconClass: "bg-[#4338CA] text-white",
+    badgeClass: "border-[#6366F1] bg-[#EEF2FF] text-[#4338CA]",
   },
   foliarFertilizer: {
     icon: Leaf,
-    iconClass: "bg-teal-500 text-white",
-    badgeClass: "border-teal-200 bg-teal-50 text-teal-800",
+    iconClass: "bg-[#0F766E] text-white",
+    badgeClass: "border-[#14B8A6] bg-[#F0FDFA] text-[#0F766E]",
   },
   soilDrenching: {
     icon: Waves,
-    iconClass: "bg-stone-600 text-white",
-    badgeClass: "border-stone-300 bg-stone-100 text-stone-800",
+    iconClass: "bg-[#92400E] text-white",
+    badgeClass: "border-[#D97706] bg-[#FEF3C7] text-[#92400E]",
   },
   watering: {
-    icon: Droplets,
-    iconClass: "bg-info-solid text-white",
-    badgeClass: "border-info-border bg-info-bg text-info-text",
+    icon: Droplet,
+    iconClass: "bg-[#123CBB] text-white",
+    badgeClass: "border-[#2C80FF] bg-[#EEF6FF] text-[#123CBB]",
   },
   pruning: {
     icon: Scissors,
-    iconClass: "bg-orange-500 text-white",
-    badgeClass: "border-orange-200 bg-orange-50 text-orange-800",
+    iconClass: "bg-[#505F6A] text-white",
+    badgeClass: "border-[#CAD3D7] bg-[#F4F6F7] text-[#505F6A]",
   },
   needsAttention: {
-    icon: ShieldAlert,
-    iconClass: "bg-amber-500 text-white",
-    badgeClass: "border-amber-300 bg-amber-50 text-amber-800",
+    icon: TriangleAlert,
+    iconClass: "bg-[#DC2626] text-white",
+    badgeClass: "border-[#EF4444] bg-[#FFF1F2] text-[#DC2626]",
   },
   markHealthy: {
-    icon: ShieldCheck,
-    iconClass: "bg-success-solid text-white",
-    badgeClass: "border-success-border bg-success-bg text-success-text",
+    icon: HeartPulse,
+    iconClass: "bg-[#00804D] text-white",
+    badgeClass: "border-[#00CA6D] bg-[#ECFFF7] text-[#00804D]",
+  },
+  planting: {
+    icon: Shovel,
+    iconClass: "bg-[#00804D] text-white",
+    badgeClass: "border-[#00F288] bg-[#ECFFF7] text-[#00804D]",
   },
 };
 
 const FALLBACK_ACTIVITY = {
-  icon: Sprout,
-  iconClass: "bg-brand text-white",
-  badgeClass: "border-border-default bg-surface-subtle text-text-primary",
+  icon: ClipboardList,
+  iconClass: "bg-[#1C2024] text-white",
+  badgeClass: "border-[#E3E8EA] bg-[#E3E8EA] text-[#788D98]",
 };
 
 function cleanText(value) {
@@ -127,7 +133,11 @@ function normalizeActivityType(action = "") {
   if (!normalized) return null;
   if (normalized.includes("foliar")) return "foliarFertilizer";
   if (normalized.includes("fertil")) return "fertilizer";
-  if (normalized.includes("pesticide") || normalized.includes("pestcontrol"))
+  if (
+    normalized.includes("pesticide") ||
+    normalized.includes("pestcontrol") ||
+    normalized.includes("spray")
+  )
     return "pesticide";
   if (normalized.includes("fungicid")) return "fungicide";
   if (
@@ -139,6 +149,7 @@ function normalizeActivityType(action = "") {
   if (normalized.includes("water") || normalized.includes("irrigat"))
     return "watering";
   if (normalized.includes("prun")) return "pruning";
+  if (normalized.includes("plant")) return "planting";
   if (
     normalized.includes("markhealthy") ||
     normalized.includes("statuschange") ||
@@ -146,7 +157,8 @@ function normalizeActivityType(action = "") {
     normalized.includes("recover")
   )
     return "markHealthy";
-  if (normalized.includes("attention")) return "needsAttention";
+  if (normalized.includes("attention") || normalized.includes("disease"))
+    return "needsAttention";
   return null;
 }
 
@@ -175,7 +187,7 @@ export function CareRecords({ records = [], t, locale }) {
           const Icon = config.icon;
           const label = type
             ? t(type)
-            : cleanText(record.action_type) || t("needsAttention");
+            : cleanText(record.action_type) || t("other");
           const product = cleanText(record.product);
           const amount = cleanText(record.amount);
           const water = formatWaterLiters(record.water_liters, t);

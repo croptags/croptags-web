@@ -18,6 +18,12 @@ Released on 2026-11-29.
 - Recent bindings on the Yield tab group scanned fruits by tree and harvest date. Users can tap a row to see individual sticker codes or open the tree page, and tap Show more to load older batches.
 - The Tree Directory, tree group selector, and maintenance log tree picker now load up to 2,500 trees per farm.
 
+### Consumer web
+
+#### Tree detail page
+
+- Care record icons and badge colors on the tree detail page match the activity log icons and colors in the mobile app.
+
 ## v1.3
 
 Released on 2026-11-28.
