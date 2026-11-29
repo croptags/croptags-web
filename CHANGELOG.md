@@ -6,6 +6,15 @@ Updates across the CropTags mobile app and consumer tree page.
 
 Released on 2026-11-29.
 
+### Mobile app
+
+#### Calendar date picker, splash animation, and brand logo
+
+- Log, tree, and planting job forms now use a shared calendar bottom sheet instead of the operating system date picker, so date selection looks identical on Android, iOS, and web.
+- The custom date range view on the Yield tab uses the same calendar sheet with range highlighting between the start and end dates.
+- The splash screen waits for the native launch screen to hide, then plays a circular wipe from the bottom left that turns the lime screen into orchard green with a white wordmark.
+- Sign-in screens, the splash screen, and app launcher icons now use the updated CropTags wordmark and leaf mark.
+
 ### Consumer web
 
 #### Tree detail page
