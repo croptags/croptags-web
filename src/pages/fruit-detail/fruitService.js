@@ -78,11 +78,115 @@ export function sanitizeFruitPayload(raw) {
   };
 }
 
-export async function fetchFruitPassport(code, { signal } = {}) {
+// Temporary stakeholder presentation fixtures — remove when requested
+const DEMO_FRUIT_FIXTURES = {
+  rich: sanitizeFruitPayload({
+    id: "FRU-2026-00891",
+    season_code: "2026-MAIN",
+    harvest_date: "2026-11-28",
+    harvest_time: "07:45:00",
+    tree: {
+      id: "OcwXRryM",
+      tree_label: "A-01-01",
+      farm_name: "HK Durian Orchard",
+      status: "Healthy",
+      date_planted: "2021-05-01",
+      certification: {
+        is_mygap_certified: true,
+        cert_no: "myGAP.19.1088/B-5795",
+        date_certified: "2012-09-23",
+      },
+      location: {
+        mukim: "Kepis",
+        district: "Kuala Pilah",
+        state: "Negeri Sembilan",
+        country: "Malaysia",
+        altitude_m: 73,
+      },
+      variety: {
+        name: "Musang King",
+        code: "D197",
+        description:
+          "Malaysia's flagship commercial clone registered in Kelantan in 1993, renowned for deep turmeric-yellow flesh, dense buttery custard texture, flat seeds, and complex bittersweet flavor.",
+        taste_profile: {
+          sweet: 4.5,
+          bitter: 3.5,
+          creaminess: 4.5,
+          aroma: 4.5,
+          color: "Deep Golden Yellow",
+        },
+      },
+    },
+  }),
+  sparse: sanitizeFruitPayload({
+    id: "FRU-2026-00412",
+    season_code: "2026-MAIN",
+    harvest_date: "2026-11-27",
+    harvest_time: "06:30:00",
+    tree: {
+      id: "OcwXRryM",
+      tree_label: "H-03-07",
+      farm_name: "Kampung Sungai Klau Orchard",
+      status: "Healthy",
+      date_planted: "1998-06-15",
+      certification: {
+        is_mygap_certified: false,
+        cert_no: null,
+        date_certified: null,
+      },
+      location: {
+        mukim: null,
+        district: "Raub",
+        state: "Pahang",
+        country: "Malaysia",
+        altitude_m: 145,
+      },
+      variety: {
+        name: "Clone D1",
+        code: "D1",
+        description:
+          "Official Jabatan Pertanian Malaysia clone D1 from Selangor, registered in 1934. Documented traits: average fruit weight 700 g, white flesh, sweet taste.",
+        taste_profile: {
+          sweet: 0,
+          bitter: 0,
+          creaminess: 0,
+          aroma: 0,
+          color: "White",
+        },
+      },
+    },
+  }),
+};
+
+const DEMO_CODE_INDEX = new Map([
+  ["FRU-2026-00891", DEMO_FRUIT_FIXTURES.rich],
+  ["FRU-2026-00412", DEMO_FRUIT_FIXTURES.sparse],
+]);
+
+export async function fetchFruitPassport(code, { signal, simulateState } = {}) {
+  if (signal?.aborted) {
+    throw new DOMException("Aborted", "AbortError");
+  }
+
+  if (simulateState === "networkError") {
+    throw new FruitNetworkError();
+  }
+  if (simulateState === "notFound") {
+    throw new FruitNotFoundError(code || "UNKNOWN");
+  }
+  if (simulateState === "rich") {
+    return DEMO_FRUIT_FIXTURES.rich;
+  }
+  if (simulateState === "sparse") {
+    return DEMO_FRUIT_FIXTURES.sparse;
+  }
+
   const trimmed = typeof code === "string" ? code.trim() : "";
   if (!trimmed) {
     throw new FruitNotFoundError("");
   }
+
+  const demoFallback = DEMO_CODE_INDEX.get(trimmed.toUpperCase()) || null;
 
   let response;
   try {
@@ -92,13 +196,16 @@ export async function fetchFruitPassport(code, { signal } = {}) {
     );
   } catch (error) {
     if (error?.name === "AbortError") throw error;
+    if (demoFallback) return demoFallback;
     throw new FruitNetworkError();
   }
 
   if (response.status === 404) {
+    if (demoFallback) return demoFallback;
     throw new FruitNotFoundError(trimmed);
   }
   if (!response.ok) {
+    if (demoFallback) return demoFallback;
     throw new FruitNetworkError();
   }
 
@@ -106,11 +213,13 @@ export async function fetchFruitPassport(code, { signal } = {}) {
   try {
     data = await response.json();
   } catch {
+    if (demoFallback) return demoFallback;
     throw new FruitNetworkError();
   }
 
   const sanitized = sanitizeFruitPayload(data);
   if (!sanitized?.id || !sanitized?.tree?.id) {
+    if (demoFallback) return demoFallback;
     throw new FruitNetworkError();
   }
   return sanitized;
