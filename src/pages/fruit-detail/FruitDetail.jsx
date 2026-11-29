@@ -16,31 +16,11 @@ import {
   FruitNotFoundError,
 } from "@/pages/fruit-detail/fruitService";
 
-const VALID_CARDS = new Set(["typo", "editorial"]);
-const VALID_TASTES = new Set(["bars", "stars"]);
-const VALID_TRACES = new Set(["strip", "card"]);
-const VALID_STATES = new Set(["rich", "sparse", "notFound", "networkError"]);
-
-function pickOption(override, validSet, fallback) {
-  return override && validSet.has(override) ? override : fallback;
-}
-
-export function FruitDetail({
-  fruitIdOverride,
-  cardVariant,
-  tasteVariant,
-  traceVariant,
-  simulateState,
-}) {
+export function FruitDetail() {
   const { id } = useParams();
   const { t, locale, language, setLanguage } = useI18n();
 
-  const fruitCode = fruitIdOverride ?? id ?? "";
-  const activeCard = pickOption(cardVariant, VALID_CARDS, "typo");
-  const activeTaste = pickOption(tasteVariant, VALID_TASTES, "bars");
-  const activeTrace = pickOption(traceVariant, VALID_TRACES, "strip");
-  const activeSimState = pickOption(simulateState, VALID_STATES, "");
-
+  const fruitCode = id ?? "";
   const [languageOpen, setLanguageOpen] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [loadState, setLoadState] = useState({
@@ -49,7 +29,7 @@ export function FruitDetail({
     fruit: null,
   });
 
-  const requestKey = `${fruitCode}::${activeSimState}::${attempt}`;
+  const requestKey = `${fruitCode}::${attempt}`;
 
   const loadPassport = useCallback(() => {
     setAttempt((n) => n + 1);
@@ -58,10 +38,7 @@ export function FruitDetail({
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchFruitPassport(fruitCode, {
-      signal: controller.signal,
-      simulateState: activeSimState || undefined,
-    })
+    fetchFruitPassport(fruitCode, { signal: controller.signal })
       .then((fruit) => {
         setLoadState({
           key: requestKey,
@@ -87,7 +64,7 @@ export function FruitDetail({
       });
 
     return () => controller.abort();
-  }, [fruitCode, activeSimState, requestKey]);
+  }, [fruitCode, requestKey]);
 
   const currentState =
     loadState.key === requestKey ? loadState : { status: "loading", fruit: null };
@@ -153,36 +130,9 @@ export function FruitDetail({
 
         {currentState.status === "success" && currentState.fruit && (
           <div className="space-y-3 sm:space-y-4">
-            <NameCard
-              fruit={currentState.fruit}
-              variant={activeCard}
-              t={t}
-              locale={locale}
-            />
-
-            {activeTrace === "strip" && (
-              <ParentTreeTrace
-                tree={currentState.fruit.tree}
-                variant="strip"
-                t={t}
-                locale={locale}
-              />
-            )}
-
-            <SensoryCard
-              variety={currentState.fruit.tree?.variety}
-              variant={activeTaste}
-              t={t}
-            />
-
-            {activeTrace === "card" && (
-              <ParentTreeTrace
-                tree={currentState.fruit.tree}
-                variant="card"
-                t={t}
-                locale={locale}
-              />
-            )}
+            <NameCard fruit={currentState.fruit} t={t} locale={locale} />
+            <ParentTreeTrace tree={currentState.fruit.tree} t={t} />
+            <SensoryCard variety={currentState.fruit.tree?.variety} t={t} />
           </div>
         )}
       </main>
