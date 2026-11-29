@@ -2,6 +2,16 @@
 
 Updates across the CropTags mobile app and consumer tree page.
 
+## v1.3b
+
+Released on 2026-11-29.
+
+### Consumer web
+
+#### Tree detail page
+
+- Care record icons and badge colors on the tree detail page match the activity log icons and colors in the mobile app.
+
 ## v1.3a
 
 Released on 2026-11-29.
