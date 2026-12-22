@@ -1,6 +1,45 @@
 # CropTags changelog
 
-Updates across the CropTags mobile app and consumer tree page.
+Updates across the CropTags mobile app and consumer web portal.
+
+## v1.4
+
+Released on 2026-12-22.
+
+### Mobile app
+
+#### Sign in and profile
+
+- The phone input formats Malaysian numbers as you type, matching the one-time code screen and Edit Profile.
+- Invalid phone numbers show an inline error before sending a code, and the code screen shows separate messages for wrong, expired, and rate-limited attempts.
+- Disabled action buttons across the app use a darker charcoal fill with white text for better contrast outdoors.
+- Edit Profile keeps the login phone number read-only with a short note to contact a team admin for changes, and Email is optional.
+- Profile now lists Edit profile and App language. Notification settings open from the bell screen gear icon.
+
+#### Home dashboard and notifications
+
+- The Home weather card shows a five-day rainfall summary with a dry cloud icon on 0 mm days and a solid top shield behind the status bar while scrolling.
+- The notification inbox supports five alert types across All, Weather, and Activity tabs: daily morning rain forecasts with rainfall amount in millimeters, daily evening harvest summaries, team care activity updates, open tree issues, and private sync confirmations.
+- Switch Farm uses a tree icon, highlights the selected farm row, and cleans up row punctuation.
+
+#### Tree history, calendar filters, and care logging
+
+- Calendar view in Tree History opens a filter sheet that lists only the activity types logged in the viewed month.
+- Calendar view removes the duplicate bottom pill row and clears active filters that do not appear when you step to another month.
+- List view in Tree History keeps Date, Event type (now including Mark Healthy), and Logged for filters.
+- Calendar day sheets include previous and next buttons to step between days that have logs.
+- Add Log and Edit Log pin the top header so form fields scroll cleanly below the Android status bar.
+- Dosage unit buttons use the order g, kg, L, ml across Add Log, Edit Log, and Edit Product.
+- Water Volume inputs use a white bordered field labeled in Litres.
+- Edit Product shows comma-separated log counts and matches the darker charcoal disabled Save changes button.
+- The tree picker sheet for groups opens taller with larger selection circles, and long group tags stay untruncated on the Tree Directory.
+
+#### Date selection, scanning, and yield analytics
+
+- Home, Care Log, Tree Harvests, and Yield share one Select dates sheet that blocks future end dates.
+- The Bind Fruit modal adds a dark translucent header behind the status bar and bottom safe area padding.
+- Yield ranks the top five variety legend colors by farm-wide tree count, groups remaining varieties under Others, and uses bordered legend pills.
+- Empty Yield periods show only the Bind fruit button.
 
 ## v1.3b
 
